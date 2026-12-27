@@ -1,0 +1,18 @@
+# zwarm's builds: tested, built and released by zoxel's game.yml with the engine the submodule zox points at
+name: build
+on:
+  push:
+  workflow_dispatch:
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  game:
+    uses: deus0/zoxel/.github/workflows/game.yml@master
+    permissions:
+      contents: write
+    with:
+      game: zwarm
+    secrets:
+      keystore: ${{ secrets.ANDROID_KEYSTORE }}
+      keystore_password: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}

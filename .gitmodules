@@ -1,0 +1,4 @@
+[submodule "zox"]
+	path = zox
+	url = ../zoxel.git
+	branch = master
