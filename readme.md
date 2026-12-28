@@ -3,7 +3,7 @@
 **A 2D game seen from above: one hero, a wide land, and soon the swarm.**
 
 ![Language: C](https://img.shields.io/badge/Language-C-555555?style=flat-square&logo=c&logoColor=white)
-[![Engine: Zoxel](https://img.shields.io/badge/Engine-Zoxel-7B2CBF?style=flat-square)](https://github.com/deus0/zoxel)
+[![Engine: Zox](https://img.shields.io/badge/Engine-Zox-7B2CBF?style=flat-square)](https://github.com/deus0/zox)
 [![ECS: Flecs](https://img.shields.io/badge/ECS-Flecs-168AAD?style=flat-square)](https://github.com/SanderMertens/flecs)
 [![License: GPL](https://img.shields.io/badge/License-GPL-6A994E?style=flat-square)](license)
 [![Build](https://img.shields.io/github/actions/workflow/status/deus0/zwarm/build.yml?branch=master&style=flat-square&label=build&logo=github)](https://github.com/deus0/zwarm/actions/workflows/build.yml)
@@ -50,7 +50,7 @@ make run
 | `src/` | zwarm: its tiles, its land, its tests, its icons |
 | `zox/` | the engine, at the commit zwarm was tested with |
 
-Its code is small, a good one to start your own from: [how to make a game](https://github.com/deus0/zoxel/blob/master/doc/howto/game.md).
+Its code is small, a good one to start your own from: [how to make a game](https://github.com/deus0/zox/blob/master/doc/howto/game.md).
 
 ## License
 

@@ -1,4 +1,4 @@
-# zwarm's builds: tested, built and released by zoxel's game.yml with the engine the submodule zox points at
+# zwarm's builds: tested, built and released by the engine's game.yml with the engine the submodule zox points at
 name: build
 on:
   push:
@@ -8,7 +8,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   game:
-    uses: deus0/zoxel/.github/workflows/game.yml@master
+    uses: deus0/zox/.github/workflows/game.yml@master
     permissions:
       contents: write
     with:
