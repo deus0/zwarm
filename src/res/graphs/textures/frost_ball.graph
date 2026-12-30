@@ -1,0 +1,25 @@
+# a ball of ice, spikes all round it. Places are pixels of 32 by 32, y up
+texture frost_ball size=32
+
+swatch ice color=120,206,255
+swatch pale color=206,242,255
+swatch shine color=255,255,255
+joint mid at=16,16
+joint up of=mid at=0,13
+joint down of=mid at=0,-13
+joint left of=mid at=-13,0
+joint right of=mid at=13,0
+joint upleft of=mid at=-9,9
+joint downright of=mid at=9,-9
+joint upright of=mid at=9,9
+joint downleft of=mid at=-9,-9
+
+curve tall through=down,mid,up color=pale width=1,8,1 shade=0.1
+curve wide through=left,mid,right color=pale width=1,8,1 shade=0.1
+curve slant through=downleft,mid,upright color=ice width=1,8,1 shade=0.1
+curve other through=upleft,mid,downright color=ice width=1,8,1 shade=0.1
+box ball on=mid size=13,13 round=6 color=ice
+box glint on=mid size=4,4 round=1 color=shine offset=-2,2
+outline color=24,52,104
+swatch disc color=64,132,224
+graph skill_back color=disc over=0

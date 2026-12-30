@@ -1,0 +1,23 @@
+# the dark arrow skill's, an arrow of green fire up to the right. Places are pixels of 32 by 32, y up
+texture dark_arrow size=32
+
+swatch bone color=226,240,206
+swatch fire color=128,232,112
+swatch deep color=48,140,84
+joint tail at=9,9
+joint neck at=19,19
+joint tip at=26,26
+joint wing at=15,23
+joint other_wing at=23,15
+joint feather at=6,12
+joint other_feather at=12,6
+
+curve smoke through=tail,neck color=deep width=7,5 shade=0.1
+curve barb through=wing,tip color=fire width=2,5 shade=0.1
+curve other_barb through=other_wing,tip color=fire width=2,5 shade=0.1
+curve shaft through=tail,tip color=bone width=2.4,3 shade=0
+curve fletch through=feather,tail color=fire width=3,3 shade=0
+curve other_fletch through=other_feather,tail color=fire width=3,3 shade=0
+outline color=16,34,32
+swatch disc color=112,72,164
+graph skill_back color=disc over=0

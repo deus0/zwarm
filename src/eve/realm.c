@@ -1,5 +1,5 @@
+#define zwarm_player_scale (zwarm_tile_scale * 1.5f)     // a player's picture, wider than its body
 #define zwarm_tile_scale 0.25f      // a tile's size in the world
-#define zwarm_chunks 2              // each way from the middle
 #define zwarm_land_frequency 0.05
 
 // a realm's tile blocks
@@ -27,7 +27,12 @@ static void zwarm_blocks_generate_event(iter* it) {
 // seen from above: the ground's height picks its tile, lakes with sand round them, grass, soil by the rocks
 static byte zwarm_tile_at(lint seed, int2 tile) {
     const double from = 4096;       // the noise's own middle, past its mirror at 0
-    const double height = perlin_octaves(from + tile.x, from + tile.y, zwarm_land_frequency, (uint) seed_of(seed, "land", 0), 3);
+    const zwarm_level* level = find_zwarm_level(seed);
+    if (tile.x < -level->half || tile.x >= level->half || tile.y < -level->half || tile.y >= level->half) {
+        return zwarm_stone;
+    }
+    const double middle = 0.475, height = middle + level->rough *
+        (perlin_octaves(from + tile.x, from + tile.y, zwarm_land_frequency, (uint) seed_of(seed, "land", 0), 3) - middle);
     return height < 0.34 ? zwarm_water : height < 0.39 ? zwarm_sand : height < 0.56 ? zwarm_grass :
         height < 0.61 ? zwarm_soil : zwarm_stone;
 }
@@ -36,13 +41,28 @@ static byte zwarm_tile_open(byte tile) {
     return tile == zwarm_sand || tile == zwarm_grass || tile == zwarm_soil;
 }
 
-// the first open tile found going out from the middle, a ring at a time
+#define zwarm_start_room 3      // tiles open each way from where a player starts, if there's such a place
+
+static byte zwarm_tiles_open(lint seed, int2 tile, int room) {
+    for (int y = -room; y <= room; y++) {
+        for (int x = -room; x <= room; x++) {
+            if (!zwarm_tile_open(zwarm_tile_at(seed, (int2) { tile.x + x, tile.y + y }))) {
+                return 0;
+            }
+        }
+    }
+    return 1;
+}
+
+// the first open tile with room round it found going out from the middle, a ring at a time
 static int2 zwarm_open_tile(lint seed) {
-    for (int ring = 0; ring < zwarm_chunks * chunk2_length; ring++) {
-        for (int y = -ring; y <= ring; y++) {
-            for (int x = -ring; x <= ring; x += abs(y) == ring || !ring ? 1 : 2 * ring) {
-                if (zwarm_tile_open(zwarm_tile_at(seed, (int2) { x, y }))) {
-                    return (int2) { x, y };
+    for (int room = zwarm_start_room; room >= 0; room--) {
+        for (int ring = 0; ring < find_zwarm_level(seed)->half - room; ring++) {
+            for (int y = -ring; y <= ring; y++) {
+                for (int x = -ring; x <= ring; x += abs(y) == ring || !ring ? 1 : 2 * ring) {
+                    if (zwarm_tiles_open(seed, (int2) { x, y }, room)) {
+                        return (int2) { x, y };
+                    }
                 }
             }
         }
@@ -52,6 +72,8 @@ static int2 zwarm_open_tile(lint seed) {
 
 static void spawn_zwarm_ground(ecs* world, entity realm) {
     const entity parent = spawn_chunk2_parent(world, realm);
-    spawn_chunks2(world, parent, int2_single(-zwarm_chunks), int2_single(zwarm_chunks - 1), zox_getv(realm, Seed), zwarm_tile_at);
+    const lint seed = zox_getv(realm, Seed);
+    const int chunks = zwarm_chunks(seed);
+    spawn_chunks2(world, parent, int2_single(-chunks), int2_single(chunks - 1), seed, zwarm_tile_at);
     mesh_chunk2_parent(world, parent, spawn_tilemap2(world, realm), zwarm_tile_scale);
 }

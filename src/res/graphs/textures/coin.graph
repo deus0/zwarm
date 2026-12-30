@@ -1,0 +1,17 @@
+# a coin turning, its sides in to its middle and out. Places are pixels of 16 by 16, y up
+texture coin size=16
+
+swatch gold color=206,122,70
+swatch shine color=255,206,160
+joint mid at=8,8
+joint top of=mid at=0,3.5
+joint low of=mid at=0,-3.5
+joint left of=mid at=-3.5,0,-1.5,0,0,0,-1.5,0
+joint right of=mid at=3.5,0,1.5,0,0,0,1.5,0
+flow spin frames=8 rate=1.2
+
+curve one through=low,left,top color=gold width=4,5,4 shade=0
+curve other through=low,right,top color=gold width=4,5,4 shade=0
+curve core through=low,top color=gold width=5,5 shade=0.1
+box glint on=mid size=1,4 color=shine offset=-1,1
+outline color=74,36,22

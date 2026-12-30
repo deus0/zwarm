@@ -1,0 +1,9 @@
+# what's behind a skill's picture, a disc in its colour. Places are pixels of 32 by 32, y up
+texture skill_back size=32
+
+swatch color color=150,150,176
+joint mid at=16,16
+
+box ring on=mid size=30,30 round=15 color=color light=-0.1
+box groove on=mid size=26,26 round=13 color=color light=-0.55
+box disc on=mid size=24,24 round=12 color=color light=-0.4

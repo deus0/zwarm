@@ -1,0 +1,42 @@
+# a bear from above, going up. Places are pixels of 32 by 32, y up
+texture bear size=32
+
+swatch grey color=122,84,56
+swatch dusk color=92,66,52
+swatch ash color=150,108,70
+swatch pale color=206,172,128
+swatch nose color=40,36,48
+swatch glow color=30,24,24
+pick fur from=grey,dusk,ash
+
+joint spine at=16,14,16,14.3
+joint neck of=spine at=0,5
+joint head of=spine at=0,9,0,9.4
+joint rump of=spine at=0,-7
+joint tail of=rump at=0.6,-3,-0.6,-3
+joint paw of=spine at=-7,6
+joint other_paw of=spine at=7,6
+joint foot of=spine at=-7,-6
+joint other_foot of=spine at=7,-6
+flow idle frames=8 rate=5
+flow walk frames=8 stride=1
+joint tail of=rump at=1,-3,0,-3.4,-1,-3,0,-3.4
+joint paw of=spine at=-6.6,9,-7,6,-6.6,3,-7,6
+joint other_paw of=spine at=6.6,3,7,6,6.6,9,7,6
+joint foot of=spine at=-6.6,-9,-7,-6,-6.6,-3,-7,-6
+joint other_foot of=spine at=6.6,-3,7,-6,6.6,-9,7,-6
+
+box paw_box on=paw size=6,6 round=3 color=fur light=-0.15
+box other_paw_box on=other_paw size=6,6 round=3 color=fur light=-0.15
+box foot_box on=foot size=6,6 round=3 color=fur light=-0.15
+box other_foot_box on=other_foot size=6,6 round=3 color=fur light=-0.15
+curve brush through=rump,tail color=fur width=5,4 shade=0.2
+curve body through=neck,spine,rump color=fur width=16,18,16 shade=0.25
+box ear on=head size=4,4 round=2 color=fur light=-0.1 offset=-5,-2
+box other_ear on=head size=4,4 round=2 color=fur light=-0.1 offset=5,-2
+box skull on=head size=11,10 round=5 color=fur light=0.08
+box muzzle on=head size=6,5 round=2 color=pale offset=0,4
+box tip on=head size=2,2 color=nose offset=0,6
+box eye on=head size=2,1 color=glow offset=-2,1.4
+box other_eye on=head size=2,1 color=glow offset=2,1.4
+outline color=30,28,40

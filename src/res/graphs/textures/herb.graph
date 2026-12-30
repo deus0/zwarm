@@ -1,0 +1,16 @@
+# a herb, two leaves on a stalk. Places are pixels of 16 by 16, y up
+texture herb size=16
+
+swatch leaf color=88,190,84
+swatch stalk color=62,136,66
+joint low at=8,2.5
+joint fork at=8,7
+joint left at=5,9.5
+joint right at=11,9.5
+joint tipleft at=3,12.5
+joint tipright at=13,12.5
+
+curve stem through=low,fork color=stalk width=2,2 shade=0
+curve one through=fork,left,tipleft color=leaf width=1.5,5,1 shade=0.2
+curve other through=fork,right,tipright color=leaf width=1.5,5,1 shade=0.2
+outline color=20,56,30

@@ -1,0 +1,38 @@
+# a ghoul from above, going up: its shoulders, its head bent over them, its arms held out. Places are pixels of 32 by 32, y up
+texture ghoul size=32
+
+swatch moss color=138,168,104
+swatch pallid color=164,176,170
+swatch clay color=170,140,116
+swatch rag color=112,84,72
+swatch shroud color=84,92,120
+swatch mud color=98,104,66
+swatch glow color=255,92,72
+pick skin from=moss,pallid,clay
+pick cloth from=rag,shroud,mud
+
+joint spine at=16,11,16,11.4
+joint left of=spine at=-7,0
+joint right of=spine at=7,0
+joint head of=spine at=0,4,0.4,4.4 start=-0.2
+joint hand of=left at=1,13,1.4,12
+joint other_hand of=right at=-1,12,-1.4,13
+joint tail of=spine at=0,-5
+flow idle frames=8 rate=5
+# it sways from side to side, one arm out after the other
+flow walk frames=8 stride=0.8
+joint spine at=14.8,11,16,11.8,17.2,11,16,11.8
+joint head of=spine at=-0.8,4,0,4.6,0.8,4,0,4.6 start=-0.1
+joint hand of=left at=0.6,14.5,1,11,0.6,8.5,1,11
+joint other_hand of=right at=-0.6,8.5,-1,11,-0.6,14.5,-1,11
+joint tail of=spine at=1.4,-5,0,-5.6,-1.4,-5,0,-5.6
+
+curve tatter through=spine,tail color=cloth light=-0.25 width=11,5 shade=0.2
+curve arm through=left,hand color=skin width=4,3.4 ink=1
+curve other_arm through=right,other_hand color=skin width=4,3.4 ink=1
+curve shoulders through=left,spine,right color=cloth width=7,9,7 shade=0.3
+box head on=head size=9,9 round=4 color=skin
+box brow on=head size=7,3 round=1 color=skin light=-0.18 offset=0,2.6
+box eye on=head size=2,2 color=glow offset=-2,3.2
+box other_eye on=head size=2,2 color=glow offset=2,3.2
+outline color=28,26,34

@@ -1,0 +1,14 @@
+# a slash seen from above, swept from right to left before who swings it in its middle. Places are pixels of 48 by 48, y up
+texture slash_swing size=48
+
+swatch steel color=226,236,255
+swatch edge color=255,255,255
+
+joint mid at=24,24
+joint tail of=mid at=17,8,17,8,10,17,-6,20,-15,12
+joint bend of=mid at=17,9,12,16,0,21,-11,17,-17,9
+joint head of=mid at=16,11,3,20,-10,18,-17,9,-18,7
+flow swing frames=6 rate=24 once=1
+
+curve blade through=tail,bend,head color=steel width=1,6,2 shade=0
+curve shine through=tail,bend,head color=edge width=1,2.5,1 shade=0

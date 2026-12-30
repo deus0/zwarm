@@ -1,0 +1,33 @@
+# a bat from above, going up, its wings beating. Places are pixels of 32 by 32, y up
+texture bat size=32
+
+swatch dusk color=92,76,124
+swatch soot color=78,80,96
+swatch rust color=136,78,70
+swatch glow color=255,214,84
+pick fur from=dusk,soot,rust
+
+joint mid at=16,15,16,15.6
+joint tail of=mid at=0,-5
+joint head of=mid at=0,5
+joint left_wrist of=mid at=-8,5,-6,2
+joint left_tip of=mid at=-14,-1,-8,-5
+joint right_wrist of=mid at=8,5,6,2
+joint right_tip of=mid at=14,-1,8,-5
+flow idle frames=8 rate=9
+flow walk frames=8 rate=12
+joint left_wrist of=mid at=-8,6,-5.5,2
+joint left_tip of=mid at=-14.5,0,-7.5,-6
+joint right_wrist of=mid at=8,6,5.5,2
+joint right_tip of=mid at=14.5,0,7.5,-6
+
+curve left_wing through=mid,left_wrist,left_tip color=fur light=-0.2 width=8,7,2 shade=0.2
+curve right_wing through=mid,right_wrist,right_tip color=fur light=-0.2 width=8,7,2 shade=0.2
+curve left_bone through=mid,left_wrist,left_tip color=fur light=0.12 width=1.6,1.6,1 shade=0
+curve right_bone through=mid,right_wrist,right_tip color=fur light=0.12 width=1.6,1.6,1 shade=0
+curve body through=tail,mid,head color=fur width=3,7,6 shade=0.3
+box ear on=head size=2,4 color=fur light=-0.1 offset=-2.4,2.6
+box other_ear on=head size=2,4 color=fur light=-0.1 offset=2.4,2.6
+box eye on=head size=2,2 color=glow offset=-1.6,0.6
+box other_eye on=head size=2,2 color=glow offset=1.6,0.6
+outline color=24,20,34

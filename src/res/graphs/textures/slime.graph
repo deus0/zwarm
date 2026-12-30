@@ -1,0 +1,32 @@
+# a slime from above, going up: it stretches out as it hops and squashes as it lands. Places are pixels of 32 by 32, y up
+texture slime size=32
+
+swatch green color=96,196,84
+swatch teal color=64,184,176
+swatch violet color=150,104,214
+swatch amber color=226,164,58
+swatch shine color=240,255,236
+pick jelly from=green,teal,violet,amber
+
+# its back, its front, its two sides, and its eyes over its front
+joint mid at=16,15
+joint back of=mid at=0,-4,0,-4.6
+joint front of=mid at=0,4,0,4.6
+joint left of=mid at=-4,0,-3.6,0
+joint right of=mid at=4,0,3.6,0
+joint face of=front at=0,2
+flow idle frames=8 rate=6
+flow walk frames=8 stride=1.2
+joint mid at=16,14,16,15,16,17,16,15
+joint back of=mid at=0,-3,0,-5,0,-6.5,0,-4
+joint front of=mid at=0,3,0,5.5,0,6.5,0,3.5
+joint left of=mid at=-6,0,-3.6,0,-3,0,-5,0
+joint right of=mid at=6,0,3.6,0,3,0,5,0
+
+curve skirt through=left,mid,right color=jelly light=-0.14 width=13,17,13 shade=0.25
+curve body through=back,mid,front color=jelly width=14,16,13 shade=0.3
+curve top through=back,mid color=jelly light=0.14 width=5,8 shade=0
+box shine on=mid size=3,2 round=1 color=shine offset=-3,-2
+box eye on=face size=3,4 round=1 color=24,30,34 offset=-3,0
+box other_eye on=face size=3,4 round=1 color=24,30,34 offset=3,0
+outline color=24,30,34

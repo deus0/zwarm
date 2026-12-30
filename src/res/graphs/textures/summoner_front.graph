@@ -1,0 +1,47 @@
+# a summoner stood facing out: a hood of leaves, a robe, a staff with a green stone. Places are pixels of 48 by 48, y up
+texture summoner_front size=48
+
+swatch skin color=246,204,168
+swatch hair color=150,92,52
+swatch wood color=134,92,58
+swatch gem color=120,240,150
+swatch leaf color=206,232,130
+swatch white color=240,255,240
+swatch ink color=36,36,40
+swatch cloth color=64,128,72
+
+joint chest at=23,20,23,20.6
+joint hem at=23,13
+joint left of=chest at=-7,1
+joint right of=chest at=7,1
+joint hand of=left at=-2,-8,-2,-7.6
+joint other_hand of=right at=5,-3,5,-2.6
+joint head of=chest at=0,11,0,11.4
+joint ear of=head at=-9,11,-9,11.4
+joint other_ear of=head at=9,11,9,11.4
+joint low at=36,4
+joint gem_at of=other_hand at=1,17
+flow idle frames=8 rate=4
+
+box shoe on=hem size=6,4 round=1 color=hair offset=-4,-9.5
+box other_shoe on=hem size=6,4 round=1 color=hair offset=4,-9.5
+curve robe through=chest,hem color=cloth width=13,18 shade=0.25
+curve staff through=low,other_hand,gem_at color=wood width=2.4,2.4,2.4 shade=0 ink=1
+curve arm through=left,hand color=cloth light=-0.1 width=6,7 shade=0.2 ink=1
+curve other_arm through=right,other_hand color=cloth light=-0.1 width=6,7 shade=0.2 ink=1
+box fist on=hand size=5,4 round=2 color=skin offset=0,-2
+box other_fist on=other_hand size=5,5 round=2 color=skin
+box belt on=chest size=14,3 round=1 color=wood offset=0,-6
+box collar on=chest size=16,5 round=2 color=leaf offset=0,3
+curve horn through=head,ear color=wood width=5,2 shade=0.1 ink=1
+curve other_horn through=head,other_ear color=wood width=5,2 shade=0.1 ink=1
+box hood on=head size=19,18 round=8 color=cloth light=0.06 offset=0,1
+box face on=head size=13,11 round=5 color=skin offset=0,-2
+box fringe on=head size=13,4 round=2 color=hair offset=0,3
+box eye on=head size=2,3 color=ink offset=-3,-2
+box other_eye on=head size=2,3 color=ink offset=3,-2
+box mouth on=head size=3,1 color=ink light=0.3 offset=0,-6
+box leaf_on on=head size=4,4 round=2 color=leaf offset=0,9
+box jewel on=gem_at size=6,6 round=3 color=gem
+box shine on=gem_at size=2,2 color=white offset=-1,1
+outline color=26,30,32

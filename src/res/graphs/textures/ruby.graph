@@ -1,0 +1,18 @@
+# a cut ruby. Places are pixels of 32 by 32, y up
+texture ruby size=32
+
+swatch red color=214,40,72
+swatch deep color=140,18,52
+swatch shine color=255,196,206
+
+joint mid at=16,16
+joint top of=mid at=0,8
+joint low of=mid at=0,-10
+joint left of=mid at=-9,3
+joint right of=mid at=9,3
+curve body through=top,mid,low color=red width=12,19,3 shade=0.25
+curve left_side through=top,left,low color=deep width=2,3,2 shade=0
+curve right_side through=top,right,low color=deep width=2,3,2 shade=0
+box facet on=mid size=9,5 round=1 color=red light=0.2 offset=0,4
+box glint on=mid size=4,2 round=1 color=shine offset=-2,6
+outline color=52,8,24

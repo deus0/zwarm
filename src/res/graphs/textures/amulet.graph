@@ -1,0 +1,17 @@
+# an amulet, a stone on a chain. Places are pixels of 16 by 16, y up
+texture amulet size=16
+
+swatch gold color=236,184,56
+swatch stone color=168,84,220
+swatch shine color=240,214,255
+joint left at=3.5,13
+joint right at=12.5,13
+joint hook at=8,8.5
+joint mid at=8,5.5
+joint low at=8,2.5
+
+curve one through=left,hook color=gold width=1.5,1.5 shade=0
+curve other through=right,hook color=gold width=1.5,1.5 shade=0
+curve gem through=hook,mid,low color=stone width=2,6,2 shade=0.3
+box glint on=mid size=1,2 color=shine offset=-1,1
+outline color=44,24,52

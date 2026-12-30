@@ -1,0 +1,21 @@
+# a ball of fire, its tail up behind it. Places are pixels of 32 by 32, y up
+texture fireball size=32
+
+swatch red color=226,72,36
+swatch orange color=255,146,44
+swatch yellow color=255,226,120
+joint mid at=13,12
+joint back of=mid at=6,7
+joint tip of=mid at=15,16
+joint side of=mid at=4,15
+joint low of=mid at=14,5
+
+curve tail through=mid,back,tip color=red width=18,14,2 shade=0.2
+curve lick through=mid,side color=red width=12,2 shade=0.2
+curve flick through=mid,low color=red width=12,2 shade=0.2
+curve flame through=mid,back color=orange width=13,4 shade=0
+box ball on=mid size=13,13 round=6 color=orange
+box heart on=mid size=7,7 round=3 color=yellow offset=-1,-1
+outline color=74,20,24
+swatch disc color=236,92,44
+graph skill_back color=disc over=0

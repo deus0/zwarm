@@ -1,0 +1,19 @@
+# a chest, shut: wood with iron bands and a gold lock. Places are pixels of 24 by 24, y up
+texture chest size=24
+
+swatch wood color=156,96,52
+swatch lid color=188,122,66
+swatch iron color=122,130,152
+swatch gold color=248,200,88
+swatch hole color=52,34,30
+joint mid at=12,11
+
+box body on=mid size=20,10 round=1 color=wood offset=0,-3
+box top on=mid size=20,8 round=3 color=lid offset=0,5
+box shine on=mid size=14,1 color=lid light=0.25 offset=0,7
+box gap on=mid size=20,1 color=hole offset=0,1.5
+box band on=mid size=3,18 color=iron offset=-7,0
+box other_band on=mid size=3,18 color=iron offset=7,0
+box plate on=mid size=5,6 round=1 color=gold offset=0,0
+box key on=mid size=1,2 color=hole offset=0,0
+outline color=38,26,32

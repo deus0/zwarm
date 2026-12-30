@@ -1,0 +1,8 @@
+# two wolves' heads, the darker one behind. Places are pixels of 32 by 32, y up
+texture wolves size=32
+
+swatch moon color=112,132,196
+swatch dark color=98,102,132
+graph wolf_head color=dark offset=12,10 scale=0.8
+graph wolf_head offset=1,2 scale=0.85
+graph skill_back color=moon over=0

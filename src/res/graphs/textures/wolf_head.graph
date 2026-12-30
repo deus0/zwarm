@@ -1,0 +1,22 @@
+# a wolf's head. Places are pixels of 24 by 24, y up
+texture wolf_head size=24
+
+swatch color color=150,156,184
+swatch pale color=226,230,244
+swatch dark color=52,54,76
+swatch eye color=255,214,84
+joint head at=12,12
+joint left_ear of=head at=-7,9
+joint right_ear of=head at=7,9
+joint nose of=head at=0,-7
+joint left of=head at=-4,1
+joint right of=head at=4,1
+
+curve one through=head,left_ear color=color width=9,2 shade=0.1
+curve other through=head,right_ear color=color width=9,2 shade=0.1
+box face on=head size=17,13 round=6 color=color
+curve snout through=head,nose color=pale width=8,4 shade=0.1
+box tip on=nose size=4,4 round=1 color=dark offset=0,-1
+box one_eye on=left size=3,3 round=1 color=eye
+box two_eye on=right size=3,3 round=1 color=eye
+outline color=30,30,48

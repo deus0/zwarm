@@ -1,0 +1,13 @@
+# a heart. Places are pixels of 16 by 16, y up
+texture heart size=16
+
+swatch blood color=214,48,64
+swatch shine color=255,196,196
+joint low at=8,2.5
+joint left at=5.2,10
+joint right at=10.8,10
+
+curve one through=left,low color=blood width=5.5,2 shade=0.2
+curve other through=right,low color=blood width=5.5,2 shade=0.2
+box glint on=left size=2,1 color=shine offset=-0.5,1
+outline color=72,12,24

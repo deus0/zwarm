@@ -1,0 +1,24 @@
+# a gold crown. Places are pixels of 32 by 32, y up
+texture crown size=32
+
+swatch gold color=246,190,58
+swatch dark color=184,124,30
+swatch gem color=214,40,72
+swatch shine color=255,244,190
+
+joint mid at=16,12
+joint left of=mid at=-9,0
+joint right of=mid at=9,0
+joint left_tip of=mid at=-10,11
+joint tip of=mid at=0,13
+joint right_tip of=mid at=10,11
+curve left_point through=left,left_tip color=gold width=8,2 shade=0.2
+curve point through=mid,tip color=gold width=10,2 shade=0.2
+curve right_point through=right,right_tip color=gold width=8,2 shade=0.2
+curve band through=left,mid,right color=gold light=-0.06 width=8,8,8 shade=0.2
+box rim on=mid size=22,2 color=dark offset=0,-3
+box stone on=mid size=4,4 round=2 color=gem offset=0,1
+box left_ball on=left_tip size=3,3 round=1 color=shine
+box ball on=tip size=3,3 round=1 color=shine
+box right_ball on=right_tip size=3,3 round=1 color=shine
+outline color=70,40,12

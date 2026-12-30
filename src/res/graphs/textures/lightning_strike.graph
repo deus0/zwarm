@@ -1,0 +1,19 @@
+# a bolt of lightning. Places are pixels of 32 by 32, y up
+texture lightning_strike size=32
+
+swatch blue color=96,164,255
+swatch white color=236,248,255
+joint top at=19,26
+joint left at=10,16
+joint right at=21,17
+joint foot at=12,5
+
+curve glow through=top,left color=blue width=9,8 shade=0
+curve bar through=left,right color=blue width=8,8 shade=0
+curve low through=right,foot color=blue width=8,3 shade=0
+curve core through=top,left color=white width=4,3 shade=0
+curve across through=left,right color=white width=3,3 shade=0
+curve point through=right,foot color=white width=3,1 shade=0
+outline color=20,32,92
+swatch disc color=72,96,208
+graph skill_back color=disc over=0

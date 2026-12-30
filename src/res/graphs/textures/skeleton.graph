@@ -1,0 +1,37 @@
+# a skeleton from above, going up: its ribs, its skull, its arms held out. Places are pixels of 32 by 32, y up
+texture skeleton size=32
+
+swatch bone color=226,224,206
+swatch old color=196,190,164
+swatch pit color=44,38,56
+swatch glow color=150,255,130
+
+joint spine at=16,13,16,13.4
+joint left of=spine at=-8,1
+joint right of=spine at=8,1
+joint head of=spine at=0,6,0,6.5
+joint rump of=spine at=0,-9
+joint hand of=left at=-0.4,11,0,10
+joint other_hand of=right at=0.4,10,0,11
+flow idle frames=8 rate=5
+flow walk frames=8 stride=0.8
+joint spine at=15,13,16,13.8,17,13,16,13.8
+joint hand of=left at=0,12,-0.6,9,0,6,-0.6,9
+joint other_hand of=right at=0,6,0.6,9,0,12,0.6,9
+
+curve back through=spine,rump color=old width=3,3 shade=0
+box hollow on=spine size=13,9 round=2 color=pit offset=0,-3
+box rib on=spine size=13,2 round=1 color=bone offset=0,-1
+box mid_rib on=spine size=11,2 round=1 color=bone offset=0,-4
+box low_rib on=spine size=8,2 round=1 color=old offset=0,-7
+curve arm through=left,hand color=bone width=2.4,2 ink=1
+curve other_arm through=right,other_hand color=bone width=2.4,2 ink=1
+curve shoulders through=left,spine,right color=bone width=3,2.6,3 shade=0
+box fist on=hand size=3,3 round=1 color=bone
+box other_fist on=other_hand size=3,3 round=1 color=bone
+box shade on=head size=12,11 round=5 color=pit
+box skull on=head size=10,9 round=4 color=bone
+box eye on=head size=2,2 color=glow offset=-2,3
+box other_eye on=head size=2,2 color=glow offset=2,3
+box snout on=head size=4,2 round=1 color=old offset=0,5
+outline color=30,26,40

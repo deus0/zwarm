@@ -1,0 +1,21 @@
+# a spark, bits of it thrown off. Places are pixels of 32 by 32, y up
+texture spark size=32
+
+swatch gold color=255,206,60
+swatch pale color=255,246,176
+joint mid at=16,16
+joint up of=mid at=2,13
+joint down of=mid at=-2,-13
+joint left of=mid at=-12,2
+joint right of=mid at=12,-2
+joint one of=mid at=9,9
+joint two of=mid at=-9,-8
+
+curve tall through=down,mid,up color=gold width=1,8,1 shade=0.1
+curve wide through=left,mid,right color=gold width=1,8,1 shade=0.1
+box heart on=mid size=6,6 round=2 color=pale
+box bit on=one size=3,3 round=1 color=pale
+box other on=two size=3,3 round=1 color=pale
+outline color=92,56,12
+swatch disc color=220,168,40
+graph skill_back color=disc over=0

@@ -1,0 +1,21 @@
+# a sword, point up. Places are pixels of 32 by 32, y up
+texture slash size=32
+
+swatch steel color=206,220,240
+swatch shine color=255,255,255
+swatch gold color=236,184,56
+swatch grip color=132,80,48
+joint end at=5,5
+joint hilt at=11,11
+joint tip at=28,28
+joint guard at=6.5,15.5
+joint other at=15.5,6.5
+
+curve handle through=end,hilt color=grip width=4,4 shade=0.2
+curve blade through=hilt,tip color=steel width=6,2 shade=0.2
+curve gleam through=hilt,tip color=shine width=1.5,1 shade=0
+curve cross through=guard,hilt,other color=gold width=3,4,3 shade=0.2
+box ball on=end size=4,4 round=2 color=gold
+outline color=36,36,60
+swatch disc color=96,124,168
+graph skill_back color=disc over=0

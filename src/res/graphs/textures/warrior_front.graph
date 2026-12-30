@@ -1,0 +1,49 @@
+# a warrior stood facing out: a helm with a crest, plate, a sword and a shield. Places are pixels of 48 by 48, y up
+texture warrior_front size=48
+
+swatch skin color=246,204,168
+swatch steel color=176,188,208
+swatch dark color=110,122,146
+swatch blade color=232,240,250
+swatch gold color=240,200,96
+swatch ink color=34,32,46
+swatch cloth color=196,58,58
+
+joint chest at=24,20,24,20.6
+joint hip at=24,13
+joint left of=chest at=-9,2
+joint right of=chest at=9,2
+joint hand of=left at=-3,-8,-3,-7.6
+joint other_hand of=right at=4,-7,4,-6.6
+joint point of=other_hand at=3,25
+joint head of=chest at=0,11,0,11.4
+joint foot at=19,5
+joint other_foot at=29,5
+flow idle frames=8 rate=4
+
+curve cape through=chest,hip color=cloth light=-0.3 width=20,24 shade=0.2
+curve leg through=hip,foot color=dark width=7,6 shade=0.2 ink=1
+curve other_leg through=hip,other_foot color=dark width=7,6 shade=0.2 ink=1
+box boot on=foot size=8,5 round=2 color=steel offset=-1,-1
+box other_boot on=other_foot size=8,5 round=2 color=steel offset=1,-1
+curve sword through=other_hand,point color=blade width=4,2.4 shade=0.1 ink=1
+curve other_arm through=right,other_hand color=dark width=6,5 shade=0.2 ink=1
+box plate on=chest size=17,14 round=4 color=steel offset=0,-1
+box tabard on=chest size=6,15 round=1 color=cloth offset=0,-4
+box belt on=hip size=15,2 color=gold
+box pad on=left size=8,7 round=3 color=steel light=0.1
+box other_pad on=right size=8,7 round=3 color=steel light=0.1
+box shield_edge on=hand size=13,15 round=5 color=steel
+box shield on=hand size=9,11 round=4 color=cloth
+box boss on=hand size=3,3 round=1 color=gold
+box guard on=other_hand size=9,2 color=gold offset=0,3
+box fist on=other_hand size=5,5 round=2 color=skin
+box face on=head size=13,13 round=5 color=skin
+box helm on=head size=15,8 round=4 color=steel offset=0,4
+box cheek on=head size=3,10 round=1 color=steel offset=-6,-1
+box other_cheek on=head size=3,10 round=1 color=steel offset=6,-1
+box nose_guard on=head size=2,6 color=steel light=-0.15 offset=0,-1
+box eye on=head size=2,3 color=ink offset=-3,-1
+box other_eye on=head size=2,3 color=ink offset=3,-1
+box crest on=head size=5,8 round=2 color=cloth offset=0,10
+outline color=26,26,36

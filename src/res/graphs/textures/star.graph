@@ -1,0 +1,21 @@
+# a star of five points. Places are pixels of 32 by 32, y up
+texture star size=32
+
+swatch violet color=196,120,255
+swatch pale color=240,214,255
+joint mid at=16,15
+joint top of=mid at=0,13
+joint left of=mid at=-13,4
+joint right of=mid at=13,4
+joint lowleft of=mid at=-8,-11
+joint lowright of=mid at=8,-11
+
+curve one through=mid,top color=violet width=10,1 shade=0.15
+curve two through=mid,left color=violet width=10,1 shade=0.15
+curve three through=mid,right color=violet width=10,1 shade=0.15
+curve four through=mid,lowleft color=violet width=10,1 shade=0.15
+curve five through=mid,lowright color=violet width=10,1 shade=0.15
+box heart on=mid size=6,6 round=2 color=pale
+outline color=56,20,88
+swatch disc color=148,84,220
+graph skill_back color=disc over=0

@@ -1,0 +1,42 @@
+# a wolf from above, going up. Places are pixels of 32 by 32, y up
+texture wolf size=32
+
+swatch grey color=150,158,180
+swatch dusk color=112,116,146
+swatch ash color=184,180,176
+swatch pale color=226,228,236
+swatch nose color=40,36,48
+swatch glow color=150,240,255
+pick fur from=grey,dusk,ash
+
+joint spine at=16,14,16,14.3
+joint neck of=spine at=0,5
+joint head of=spine at=0,9,0,9.4
+joint rump of=spine at=0,-7
+joint tail of=rump at=1,-6,-1,-6
+joint paw of=spine at=-5,6
+joint other_paw of=spine at=5,6
+joint foot of=spine at=-5,-6
+joint other_foot of=spine at=5,-6
+flow idle frames=8 rate=5
+flow walk frames=8 stride=1
+joint tail of=rump at=2.4,-6,0,-6.6,-2.4,-6,0,-6.6
+joint paw of=spine at=-4.6,10,-5,6,-4.6,2,-5,6
+joint other_paw of=spine at=4.6,2,5,6,4.6,10,5,6
+joint foot of=spine at=-4.6,-10,-5,-6,-4.6,-2,-5,-6
+joint other_foot of=spine at=4.6,-2,5,-6,4.6,-10,5,-6
+
+box paw_box on=paw size=4,5 round=2 color=fur light=-0.15
+box other_paw_box on=other_paw size=4,5 round=2 color=fur light=-0.15
+box foot_box on=foot size=4,5 round=2 color=fur light=-0.15
+box other_foot_box on=other_foot size=4,5 round=2 color=fur light=-0.15
+curve brush through=rump,tail color=fur width=5,2 shade=0.2
+curve body through=neck,spine,rump color=fur width=10,9,8 shade=0.25
+box ear on=head size=3,4 round=1 color=fur light=-0.1 offset=-3,-2
+box other_ear on=head size=3,4 round=1 color=fur light=-0.1 offset=3,-2
+box skull on=head size=8,8 round=4 color=fur light=0.08
+box muzzle on=head size=4,5 round=2 color=pale offset=0,4
+box tip on=head size=2,2 color=nose offset=0,6
+box eye on=head size=2,1 color=glow offset=-2,1.4
+box other_eye on=head size=2,1 color=glow offset=2,1.4
+outline color=30,28,40

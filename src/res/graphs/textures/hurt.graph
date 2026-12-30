@@ -1,0 +1,9 @@
+# the edges of a player's view as it's hit, stretched over it: red, darker further in, nothing in the middle. Places are pixels of 128 by 128
+texture hurt size=128
+
+swatch red color=232,44,40
+swatch dark color=150,20,32
+
+box edge position=0,0 size=128,128 shade=0 color=red
+box inner position=1.3,1.8 size=125.4,124.4 round=8 shade=0 color=dark
+box view position=2.5,3.5 size=123,121 round=10 shade=0 color=none

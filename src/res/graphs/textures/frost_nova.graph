@@ -1,0 +1,26 @@
+# frost bursting out all round. Places are pixels of 32 by 32, y up
+texture frost_nova size=32
+
+swatch ice color=120,206,255
+swatch pale color=214,244,255
+swatch shine color=255,255,255
+joint mid at=16,16
+joint up of=mid at=0,12
+joint down of=mid at=0,-12
+joint left of=mid at=-12,0
+joint right of=mid at=12,0
+joint upleft of=mid at=-8,8
+joint downright of=mid at=8,-8
+joint upright of=mid at=8,8
+joint downleft of=mid at=-8,-8
+
+box wave on=mid size=20,20 round=10 color=ice
+box hollow on=mid size=15,15 round=7 color=none
+curve tall through=down,mid,up color=pale width=3,2,3 shade=0
+curve wide through=left,mid,right color=pale width=3,2,3 shade=0
+curve slant through=downleft,mid,upright color=pale width=3,2,3 shade=0
+curve other through=upleft,mid,downright color=pale width=3,2,3 shade=0
+box heart on=mid size=6,6 round=3 color=shine
+outline color=20,44,96
+swatch disc color=48,104,200
+graph skill_back color=disc over=0

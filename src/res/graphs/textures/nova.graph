@@ -1,0 +1,32 @@
+# a ring of frost going out from who sets it off, in its middle. Places are pixels of 64 by 64, y up
+texture nova size=64
+
+swatch ice color=120,206,255
+swatch pale color=224,247,255
+joint mid at=32,32
+joint out0 of=mid at=8,0,15,0,21,0,25,0,27,0
+joint out1 of=mid at=5.7,5.7,10.6,10.6,14.8,14.8,17.7,17.7,19.1,19.1
+joint out2 of=mid at=0,8,0,15,0,21,0,25,0,27
+joint out3 of=mid at=-5.7,5.7,-10.6,10.6,-14.8,14.8,-17.7,17.7,-19.1,19.1
+joint out4 of=mid at=-8,0,-15,0,-21,0,-25,0,-27,0
+joint out5 of=mid at=-5.7,-5.7,-10.6,-10.6,-14.8,-14.8,-17.7,-17.7,-19.1,-19.1
+joint out6 of=mid at=0,-8,0,-15,0,-21,0,-25,0,-27
+joint out7 of=mid at=5.7,-5.7,10.6,-10.6,14.8,-14.8,17.7,-17.7,19.1,-19.1
+flow burst frames=5 rate=20 once=1
+
+curve ne through=out0,out1,out2 color=ice width=6,6,6 shade=0
+curve nw through=out2,out3,out4 color=ice width=6,6,6 shade=0
+curve sw through=out4,out5,out6 color=ice width=6,6,6 shade=0
+curve se through=out6,out7,out0 color=ice width=6,6,6 shade=0
+curve bright_ne through=out0,out1,out2 color=pale width=2.5,2.5,2.5 shade=0
+curve bright_nw through=out2,out3,out4 color=pale width=2.5,2.5,2.5 shade=0
+curve bright_sw through=out4,out5,out6 color=pale width=2.5,2.5,2.5 shade=0
+curve bright_se through=out6,out7,out0 color=pale width=2.5,2.5,2.5 shade=0
+box shard0 on=out0 size=4,4 round=1 color=pale
+box shard1 on=out1 size=4,4 round=1 color=pale
+box shard2 on=out2 size=4,4 round=1 color=pale
+box shard3 on=out3 size=4,4 round=1 color=pale
+box shard4 on=out4 size=4,4 round=1 color=pale
+box shard5 on=out5 size=4,4 round=1 color=pale
+box shard6 on=out6 size=4,4 round=1 color=pale
+box shard7 on=out7 size=4,4 round=1 color=pale

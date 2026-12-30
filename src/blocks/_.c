@@ -15,8 +15,11 @@ static void spawn_zwarm_ground_block(ecs* world, entity realm, byte index, lint 
 }
 
 static void spawn_zwarm_blocks(ecs* world, entity realm, lint seed) {
-    spawn_block2(world, realm, zwarm_water, seed_of(seed, "water", 0), "water",
+    const entity water = spawn_block2(world, realm, zwarm_water, seed_of(seed, "water", 0), "water",
         (color) { 52, 98, 168, 255 }, zox_id(BlockWater));
+    if (water) {
+        zox_setv(water, BlockMaterial, zox_block_material_liquid);      // seen over
+    }
     spawn_zwarm_ground_block(world, realm, zwarm_sand, seed_of(seed, "sand", 0), "sand",
         (color) { 206, 182, 120, 255 }, zox_id(BlockSand));
     spawn_zwarm_ground_block(world, realm, zwarm_grass, seed_of(seed, "grass", 0), "grass",

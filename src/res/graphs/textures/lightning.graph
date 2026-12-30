@@ -1,0 +1,16 @@
+# a bolt from the sky down to its foot, then its flash fading. Places are pixels of 48 by 48, y up
+texture lightning size=48
+
+swatch blue color=120,176,255
+swatch white color=250,253,255
+
+joint foot at=24,3
+joint top of=foot at=3,44,-4,44,2,44,0,44
+joint high of=foot at=-5,29,5,30,-4,28,2,29
+joint low of=foot at=5,14,-5,15,4,13,-2,14
+flow strike frames=4 rate=16 once=1
+
+curve glow through=top,high,low,foot color=blue width=5,6,6,8 shade=0
+curve core through=top,high,low,foot color=white width=2,2.5,2.5,4 shade=0
+box burst on=foot size=14,5 round=2 color=blue
+box spark on=foot size=8,3 round=1 color=white
