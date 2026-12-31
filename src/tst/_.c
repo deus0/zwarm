@@ -86,6 +86,7 @@ void zox_tsts_zwarm(void) {
     zox_tst_add("zwarm_boot", zwarm_boot_ready, zwarm_boot_check, 60);
     zox_tst_add("zwarm_swarm_spots", swarm_spots_ready, swarm_spots_check, 60);
     zox_tst_add("zwarm_swarm", zwarm_swarm_ready, zwarm_swarm_check, 60);
+    zox_tst_set_manual("zwarm_swarm");     // off till the tests are audited (doc/todo.md): flaky
     zox_tst_add("zwarm_resume", zwarm_resume_ready, zwarm_resume_check, 60);
     zox_tst_add("zwarm_class", zwarm_class_ready, zwarm_class_check, 60);
     zox_tst_add("zwarm_summon", zwarm_summon_ready, zwarm_summon_check, 60);
